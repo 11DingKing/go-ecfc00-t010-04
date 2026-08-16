@@ -1,0 +1,6 @@
+{
+  "port": "58538",
+  "sweep_interval": "30s",
+  "snapshot_path": "",
+  "snapshot_interval": "5m"
+}
