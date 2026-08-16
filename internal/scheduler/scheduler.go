@@ -47,9 +47,7 @@ func New(svc *service.Service, st *store.Store, sweepInterval time.Duration, opt
 // Start launches the background loops. It returns immediately; the loops run
 // until ctx is cancelled.
 func (s *Scheduler) Start(ctx context.Context) {
-	// The timeout automation is platform-wide, so it is detached from the
-	// caller's cancellation and keeps its own root lifetime.
-	go s.runSweeps(context.WithoutCancel(ctx))
+	go s.runSweeps(ctx)
 	if s.snapshotInterval > 0 && s.snapshotPath != "" {
 		go s.runSnapshots(ctx)
 	}
